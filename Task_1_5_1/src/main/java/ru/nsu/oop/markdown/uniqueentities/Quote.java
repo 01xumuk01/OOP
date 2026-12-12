@@ -6,10 +6,16 @@ import java.util.List;
 import java.util.Objects;
 import java.util.StringJoiner;
 
+/** Цитата с маркером перед каждой строкой. */
 public final class Quote extends Element {
 
     private final List<Element> parts;
 
+    /**
+     * Создаёт цитату.
+     *
+     * @param parts элементы цитаты, каждый начинается с новой строки
+     */
     public Quote(final List<? extends Element> parts) {
         this.parts = List.copyOf(parts);
     }

@@ -6,11 +6,18 @@ import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
 
+/** Пункт списка задач с отметкой о выполнении. */
 public final class Task extends Element {
 
     private final List<Element> parts;
     private final boolean completed;
 
+    /**
+     * Создаёт задачу.
+     *
+     * @param parts фрагменты описания задачи
+     * @param completed {@code true}, если задача выполнена
+     */
     public Task(List<? extends Element> parts, boolean completed) {
         this.parts = List.copyOf(parts);
         this.completed = completed;

@@ -4,11 +4,18 @@ import ru.nsu.oop.markdown.Element;
 
 import java.util.Objects;
 
+/** Изображение с альтернативным текстом. */
 public final class Image extends Element {
 
     private final String alt;
     private final String url;
 
+    /**
+     * Создаёт разметку изображения без загрузки файла.
+     *
+     * @param alt альтернативный текст
+     * @param url адрес или путь к изображению
+     */
     public Image(String alt, String url) {
         this.alt = alt;
         this.url = url;

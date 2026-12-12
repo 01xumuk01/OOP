@@ -6,11 +6,19 @@ import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
 
+/** Заголовок Markdown уровня от 1 до 6. */
 public final class Heading extends Element {
 
     private final List<Element> parts;
     private final int level;
 
+    /**
+     * Создаёт заголовок, соединяя фрагменты без разделителя.
+     *
+     * @param parts фрагменты заголовка в порядке вывода
+     * @param level уровень заголовка от 1 до 6
+     * @throws IllegalArgumentException если уровень вне диапазона от 1 до 6
+     */
     public Heading(List<? extends Element> parts, int level) {
 
         if (level < 1 || level > 6) {

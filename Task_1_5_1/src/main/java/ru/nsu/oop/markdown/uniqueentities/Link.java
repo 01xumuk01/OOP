@@ -6,11 +6,18 @@ import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
 
+/** Ссылка с форматируемой подписью. */
 public final class Link extends Element {
 
     private final List<Element> parts;
     private final String url;
 
+    /**
+     * Создаёт ссылку.
+     *
+     * @param parts фрагменты подписи в порядке вывода
+     * @param url адрес ссылки
+     */
     public Link(List<? extends Element> parts, String url) {
         this.parts = List.copyOf(parts);
         this.url = url;

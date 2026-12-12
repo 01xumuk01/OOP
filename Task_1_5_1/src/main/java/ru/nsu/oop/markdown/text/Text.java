@@ -4,10 +4,16 @@ import ru.nsu.oop.markdown.Element;
 
 import java.util.Objects;
 
+/** Обычный текст без дополнительного форматирования. */
 public class Text extends Element {
 
     private final String text;
 
+    /**
+     * Создаёт текстовый фрагмент.
+     *
+     * @param text исходный текст без маркеров форматирования
+     */
     public Text(String text) {
         this.text = text;
     }
@@ -23,11 +29,7 @@ public class Text extends Element {
             return true;
         }
 
-        if (!(o instanceof Text)) {
-            return false;
-        }
-
-        return false;
+        return o instanceof Text other && Objects.equals(text, other.text);
     }
 
     @Override
@@ -35,10 +37,16 @@ public class Text extends Element {
         return Objects.hash(this.text);
     }
 
+    /** Полужирный текст. */
     public static class Bold extends Element {
 
         private final String text;
 
+        /**
+         * Создаёт текстовый фрагмент.
+         *
+         * @param text исходный текст без маркеров форматирования
+         */
         public Bold(String text) {
             this.text = text;
         }
@@ -54,11 +62,7 @@ public class Text extends Element {
                 return true;
             }
 
-            if (!(o instanceof Bold)) {
-                return false;
-            }
-
-            return false;
+            return o instanceof Bold other && Objects.equals(text, other.text);
         }
 
         @Override
@@ -67,10 +71,16 @@ public class Text extends Element {
         }
     }
 
+    /** Текст, выделенный курсивом. */
     public static class Italic extends Element {
 
         private final String text;
 
+        /**
+         * Создаёт текстовый фрагмент.
+         *
+         * @param text исходный текст без маркеров форматирования
+         */
         public Italic(String text) {
             this.text = text;
         }
@@ -86,11 +96,7 @@ public class Text extends Element {
                 return true;
             }
 
-            if (!(o instanceof Italic)) {
-                return false;
-            }
-
-            return false;
+            return o instanceof Italic other && Objects.equals(text, other.text);
         }
 
         @Override
@@ -99,10 +105,16 @@ public class Text extends Element {
         }
     }
 
+    /** Зачёркнутый текст. */
     public static class Strikethrough extends Element {
 
         private final String text;
 
+        /**
+         * Создаёт текстовый фрагмент.
+         *
+         * @param text исходный текст без маркеров форматирования
+         */
         public Strikethrough(String text) {
             this.text = text;
         }
@@ -118,11 +130,7 @@ public class Text extends Element {
                 return true;
             }
 
-            if (!(o instanceof Strikethrough)) {
-                return false;
-            }
-
-            return false;
+            return o instanceof Strikethrough other && Objects.equals(text, other.text);
         }
 
         @Override
@@ -131,10 +139,16 @@ public class Text extends Element {
         }
     }
 
+    /** Однострочный фрагмент кода. */
     public static class InlineCode extends Element {
 
         private final String text;
 
+        /**
+         * Создаёт текстовый фрагмент.
+         *
+         * @param text исходный текст без маркеров форматирования
+         */
         public InlineCode(String text) {
             this.text = text;
         }
@@ -150,11 +164,7 @@ public class Text extends Element {
                 return true;
             }
 
-            if (!(o instanceof InlineCode)) {
-                return false;
-            }
-
-            return false;
+            return o instanceof InlineCode other && Objects.equals(text, other.text);
         }
 
         @Override

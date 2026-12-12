@@ -6,11 +6,18 @@ import java.util.List;
 import java.util.Objects;
 import java.util.StringJoiner;
 
+/** Нумерованный или маркированный список. */
 public final class MarkdownList extends Element {
 
     private final List<Element> items;
     private final boolean ordered;
 
+    /**
+     * Создаёт список с отступами для продолжения многострочных пунктов.
+     *
+     * @param items пункты в порядке вывода
+     * @param ordered {@code true} для нумерации, {@code false} для маркеров
+     */
     public MarkdownList(List<? extends Element> items, boolean ordered) {
         this.items = List.copyOf(items);
         this.ordered = ordered;
