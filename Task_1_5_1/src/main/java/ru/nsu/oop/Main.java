@@ -1,17 +1,30 @@
 package ru.nsu.oop;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+import ru.nsu.oop.markdown.text.Text;
+
 public class Main {
     public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
+        Text a = new Text("team spirit");
+        Text b = new Text("team spirit");
+        Text c = new Text("furia");
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
-        }
+        System.out.println(a);
+        System.out.println(b);
+        System.out.println(c);
+
+        System.out.println("\n");
+
+        System.out.println(a == b);
+        System.out.println(a == c);
+
+        System.out.println("\n");
+
+        System.out.println(a.equals(b));
+        System.out.println(a.equals(c));
+
+        System.out.println("\n");
+
+        System.out.println(a.hashCode() == b.hashCode());
+        System.out.println(a.hashCode() == c.hashCode());
     }
 }
