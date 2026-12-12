@@ -1,8 +1,7 @@
 package ru.nsu.oop.markdown.uniqueentities;
 
-import ru.nsu.oop.markdown.Element;
-
 import java.util.Objects;
+import ru.nsu.oop.markdown.Element;
 
 /** Блок кода с необязательным указанием языка. */
 public final class CodeBlock extends Element {

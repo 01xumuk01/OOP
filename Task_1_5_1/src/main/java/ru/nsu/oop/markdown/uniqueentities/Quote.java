@@ -1,10 +1,9 @@
 package ru.nsu.oop.markdown.uniqueentities;
 
-import ru.nsu.oop.markdown.Element;
-
 import java.util.List;
 import java.util.Objects;
 import java.util.StringJoiner;
+import ru.nsu.oop.markdown.Element;
 
 /** Цитата с маркером перед каждой строкой. */
 public final class Quote extends Element {

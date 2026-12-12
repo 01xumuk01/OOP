@@ -1,8 +1,11 @@
 package ru.nsu.oop.markdown.table;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Objects;
 import ru.nsu.oop.markdown.Element;
 import ru.nsu.oop.markdown.text.Text;
-import java.util.*;
 
 /** Таблица Markdown. Первая строка содержит заголовки столбцов. */
 public final class Table extends Element {
@@ -102,8 +105,8 @@ public final class Table extends Element {
             }
 
             if (!rows.isEmpty()) {
-                if (rows.getLast().size() != cells.length) {
-                    throw new IllegalArgumentException("Несоответствие количества столбцов в строке");
+                if (rows.get(0).size() != cells.length) {
+                    throw new IllegalArgumentException("Неверное число ячеек");
                 }
             }
 
@@ -178,11 +181,11 @@ public final class Table extends Element {
             }
 
             if (alignments.isEmpty()) {
-                alignments.addAll(Collections.nCopies(rows.getFirst().size(), Alignment.LEFT));
+                alignments.addAll(Collections.nCopies(rows.get(0).size(), Alignment.LEFT));
             }
 
-            if (rows.getFirst().size() != alignments.size()) {
-                throw new IllegalStateException("Несоответствие количества столбцов и настроек выравнивания");
+            if (rows.get(0).size() != alignments.size()) {
+                throw new IllegalStateException("Неверное число выравниваний");
             }
 
             return new Table(this.rows, this.alignments);

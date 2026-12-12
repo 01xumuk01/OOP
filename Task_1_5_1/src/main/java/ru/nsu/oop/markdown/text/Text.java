@@ -1,8 +1,7 @@
 package ru.nsu.oop.markdown.text;
 
-import ru.nsu.oop.markdown.Element;
-
 import java.util.Objects;
+import ru.nsu.oop.markdown.Element;
 
 /** Обычный текст без дополнительного форматирования. */
 public class Text extends Element {

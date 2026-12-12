@@ -1,8 +1,7 @@
 package ru.nsu.oop.markdown.uniqueentities;
 
-import ru.nsu.oop.markdown.Element;
-
 import java.util.Objects;
+import ru.nsu.oop.markdown.Element;
 
 /** Изображение с альтернативным текстом. */
 public final class Image extends Element {

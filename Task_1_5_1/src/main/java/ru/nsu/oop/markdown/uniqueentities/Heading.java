@@ -1,10 +1,9 @@
 package ru.nsu.oop.markdown.uniqueentities;
 
-import ru.nsu.oop.markdown.Element;
-
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
+import ru.nsu.oop.markdown.Element;
 
 /** Заголовок Markdown уровня от 1 до 6. */
 public final class Heading extends Element {
