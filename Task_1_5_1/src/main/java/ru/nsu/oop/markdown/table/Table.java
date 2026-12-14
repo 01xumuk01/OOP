@@ -4,20 +4,14 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
+
 import ru.nsu.oop.markdown.Element;
 import ru.nsu.oop.markdown.text.Text;
 
-/** Таблица Markdown. Первая строка содержит заголовки столбцов. */
+/**
+ * Таблица Markdown. Первая строка содержит заголовки столбцов.
+ */
 public final class Table extends Element {
-
-    /** Выравнивание по левому краю. */
-    public static final Alignment ALIGN_LEFT = Alignment.LEFT;
-
-    /** Выравнивание по центру. */
-    public static final Alignment ALIGN_CENTER = Alignment.CENTER;
-
-    /** Выравнивание по правому краю. */
-    public static final Alignment ALIGN_RIGHT = Alignment.RIGHT;
 
     private final List<List<Element>> rows;
     private final List<Alignment> alignments;
@@ -76,14 +70,18 @@ public final class Table extends Element {
         return Objects.hash(alignments, rows);
     }
 
-    /** Пошагово собирает таблицу из строк одинаковой длины. */
+    /**
+     * Пошагово собирает таблицу из строк одинаковой длины.
+     */
     public static final class Builder {
 
         private final List<List<Element>> rows;
         private final List<Alignment> alignments;
         private int rowLimit;
 
-        /** Создаёт пустой конструктор таблицы без заданного лимита строк. */
+        /**
+         * Создаёт пустой конструктор таблицы без заданного лимита строк.
+         */
         public Builder() {
             this.rows = new ArrayList<>();
             this.alignments = new ArrayList<>();
@@ -96,7 +94,7 @@ public final class Table extends Element {
          * @param cells ячейки; значения, не являющиеся элементами, преобразуются в текст
          * @return этот же объект для продолжения сборки
          * @throws IllegalArgumentException если строка пуста, число ячеек
-         *     не совпадает с заголовком или достигнут лимит строк
+         *                                  не совпадает с заголовком или достигнут лимит строк
          */
         public Builder addRow(Object... cells) {
 
@@ -150,7 +148,7 @@ public final class Table extends Element {
          * @param limit максимальное число строк данных
          * @return этот же объект для продолжения сборки
          * @throws IllegalArgumentException если лимит меньше единицы
-         *     или уже добавлено больше строк данных
+         *                                  или уже добавлено больше строк данных
          */
         public Builder withRowLimit(int limit) {
 
@@ -172,7 +170,7 @@ public final class Table extends Element {
          *
          * @return таблица, независимая от последующих изменений конструктора
          * @throws IllegalStateException если заголовок отсутствует или число
-         *     выравниваний не совпадает с числом столбцов
+         *                               выравниваний не совпадает с числом столбцов
          */
         public Table build() {
 
@@ -192,13 +190,21 @@ public final class Table extends Element {
         }
     }
 
-    /** Выравнивание содержимого столбца. */
+    /**
+     * Выравнивание содержимого столбца.
+     */
     public enum Alignment {
-        /** По левому краю. */
+        /**
+         * По левому краю.
+         */
         LEFT(":---"),
-        /** По центру. */
+        /**
+         * По центру.
+         */
         CENTER(":---:"),
-        /** По правому краю. */
+        /**
+         * По правому краю.
+         */
         RIGHT("---:");
 
         private final String markdown;
